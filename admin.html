@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>وب‌پنل MINIPROXY</title>
+<style>
+*{box-sizing:border-box}body{font-family:Tahoma,sans-serif;background:#0b1226;color:#e8eefc;margin:0}
+header{background:linear-gradient(135deg,#0ea5e9,#1d4ed8);padding:18px}
+header h1{margin:0;font-size:20px}header small{opacity:.85}
+nav{display:flex;gap:6px;padding:10px;position:sticky;top:0;background:#0b1226;z-index:5}
+nav button{flex:1;background:#131c3a;color:#cbd5e1;border:1px solid #22315f;border-radius:10px;padding:10px 4px}
+nav button.on{background:#0ea5e9;color:#fff}
+main{padding:0 12px 30px}.page{display:none}.page.on{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:linear-gradient(160deg,#182653,#111a38);border:1px solid #2a3d7d;border-radius:18px;padding:16px;box-shadow:0 6px 18px rgba(0,0,0,.3);position:relative;overflow:hidden}.stat:before{content:'';position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#38bdf8,#2563eb)}.stat .ic{font-size:24px;display:block;margin-bottom:6px}
+.stat b{font-size:24px;color:#38bdf8;display:block;margin:2px 0}.stat span{color:#93a4c8;font-size:13px}
+.card{background:linear-gradient(160deg,#182653,#111a38);border:1px solid #2a3d7d;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+select{width:100%;background:#0b1226;color:#fff;border:1px solid #2b3d75;border-radius:10px;padding:10px;margin:5px 0;font-family:inherit}
+input{width:100%;background:#0b1226;color:#fff;border:1px solid #2b3d75;border-radius:12px;padding:12px;margin:5px 0;font-family:inherit}
+button.act{width:100%;background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;border:0;border-radius:12px;padding:12px;margin:6px 0;font-weight:bold;box-shadow:0 4px 12px rgba(14,165,233,.35)}
+button.red{background:#dc2626}button.green{background:linear-gradient(135deg,#22c55e,#15803d);box-shadow:0 4px 12px rgba(34,197,94,.3)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 4px;border-bottom:1px solid #22315f;text-align:right}
+.badge{background:#1e3a5f;border-radius:20px;padding:2px 8px;font-size:12px}
+small{color:#93a4c8}
+.ocard{background:linear-gradient(160deg,#182653,#111a38);border:1px solid #2a3d7d;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.ocard .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ocard .num{font-size:17px;font-weight:bold;color:#38bdf8}
+.ocard .amt{font-size:18px;font-weight:bold;color:#fbbf24;background:#0b1226;border:1px solid #22315f;border-radius:10px;padding:6px 10px;display:inline-block;margin-top:8px}
+.ocard .who{margin:8px 0 2px;font-size:15px}
+.ocard .meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:#93a4c8;font-size:13px;margin-top:8px;background:#0b1226;border-radius:10px;padding:8px 10px}
+.st{border-radius:20px;padding:3px 12px;font-size:12px;font-weight:bold;white-space:nowrap}
+.st-delivered{background:#14532d;color:#86efac}.st-pending_approval{background:#713f12;color:#fde68a}
+.st-cancelled,.st-rejected{background:#7f1d1d;color:#fca5a5}.st-deleted{background:#374151;color:#d1d5db}
+.st-checkout,.st-awaiting_receipt{background:#1e3a5f;color:#93c5fd}
+.ocard .acts{display:flex;gap:8px;margin-top:10px}.ocard .acts button{flex:1;margin:0;padding:12px;font-size:15px}
+.oempty{text-align:center;color:#93a4c8;padding:28px 0}
+.pcard{background:linear-gradient(160deg,#182653,#111a38);border:1px solid #2a3d7d;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 6px 18px rgba(0,0,0,.3);position:relative;overflow:hidden}
+.pcard:before{content:'';position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#38bdf8,#a78bfa)}
+.pcard .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pcard .name{font-size:17px;font-weight:bold;color:#38bdf8}
+.pcard .meta{color:#93a4c8;font-size:13px;margin-top:10px;background:#0b1226;border:1px solid #22315f;border-radius:12px;padding:10px;line-height:2;word-break:break-all}
+.pcard .pstats{display:flex;gap:8px;margin-top:10px}
+.pcard .pstats div{flex:1;text-align:center;background:#0b1226;border:1px solid #22315f;border-radius:12px;padding:10px 4px;font-size:13px;color:#93a4c8}
+.pcard .pstats b{display:block;font-size:19px;color:#fbbf24;margin-top:2px}
+.pst{border-radius:20px;padding:3px 12px;font-size:12px;font-weight:bold;white-space:nowrap}
+.pst-on{background:#14532d;color:#86efac}.pst-off{background:#374151;color:#d1d5db}
+</style></head><body><header><h1>🌐 وب‌پنل مدیریت MINIPROXY</h1><small>داشبورد • مشتری‌ها • سفارش‌ها • پلن‌ها • پنل‌ها<br>داده‌ها تا 2026-12-24 16:49</small></header>
+<nav>
+<button class="on" onclick="tab(this,'dash')">📊 داشبورد</button>
+<button onclick="tab(this,'cust')">👥 مشتری‌ها</button>
+<button onclick="tab(this,'ord')">🧾 سفارش‌ها</button>
+<button onclick="tab(this,'plan')">📦 پلن‌ها</button>
+<button onclick="tab(this,'panels')">🖥 پنل‌ها</button>
+</nav>
+<main>
+<section id="dash" class="page on"><div class="grid" id="stats"></div>
+<div class="card"><h3>فروش ۷ روز اخیر</h3><div id="chart"></div></div></section>
+
+<section id="cust" class="page">
+<input id="search" placeholder="🔍 جستجوی مشتری..." oninput="renderCust()">
+<div id="custs"></div><div id="custDetail"></div>
+<div class="card"><h3>👤 مدیریت مشتری</h3>
+<input id="uid" type="number" placeholder="آیدی عددی مشتری">
+<input id="amt" type="number" placeholder="مبلغ موجودی (تومان)">
+<div class="row"><button class="act green" onclick="send({action:'admin_adjust_balance',telegram_id:+v('uid'),amount:Math.abs(+v('amt'))})">➕ افزایش موجودی</button>
+<button class="act red" onclick="send({action:'admin_adjust_balance',telegram_id:+v('uid'),amount:-Math.abs(+v('amt'))})">➖ کاهش موجودی</button></div>
+<div class="row"><button class="act" onclick="send({action:'admin_ban_user',telegram_id:+v('uid')})">🚫 مسدود/آزاد</button>
+<button class="act" onclick="send({action:'admin_reseller_user',telegram_id:+v('uid')})">💼 نماینده</button>
+<button class="act" onclick="send({action:'admin_reset_trial',telegram_id:+v('uid')})">🎁 ریست تست</button></div>
+<input id="msg" placeholder="متن پیام به مشتری">
+<button class="act" onclick="send({action:'admin_message_user',telegram_id:+v('uid'),text:v('msg')})">✉️ ارسال پیام</button>
+<div class="row"><input id="mgb" type="number" placeholder="حجم سرویس دستی"><input id="mdays" type="number" placeholder="روز"></div>
+<button class="act green" onclick="send({action:'admin_manual_service',telegram_id:+v('uid'),gb:+v('mgb'),days:+v('mdays')})">🛠 ساخت سرویس دستی</button></div>
+<div class="card"><h3>💎 مدیریت سرویس</h3>
+<input id="oid" type="number" placeholder="شماره سفارش/سرویس">
+<div class="row"><input id="gb" type="number" placeholder="گیگ اضافه"><input id="days" type="number" placeholder="روز اضافه"></div>
+<button class="act" onclick="send({action:'admin_add_gb',order_id:+v('oid'),gb:+v('gb')})">➕ حجم اضافه</button>
+<button class="act" onclick="send({action:'admin_add_days',order_id:+v('oid'),days:+v('days')})">➕ روز اضافه</button>
+<button class="act" onclick="send({action:'admin_suspend_service',order_id:+v('oid')})">⏸ تعلیق / فعال‌سازی</button>
+<button class="act red" onclick="if(confirm('سرویس حذف شود؟'))send({action:'admin_delete_service',order_id:+v('oid')})">🗑 حذف سرویس</button></div>
+</section>
+
+<section id="ord" class="page"><div id="ordstats" class="row" style="margin:8px 0"></div>
+ <div class="row"><select id="ordkind" onchange="renderOrd(curF)"><option value="">همه نوع‌ها</option><option value="purchase">خرید</option><option value="renewal">تمدید</option><option value="wallet_charge">شارژ کیف‌پول</option></select>
+ <select id="ordsort" onchange="renderOrd(curF)"><option value="new">جدیدترین</option><option value="old">قدیمی‌ترین</option><option value="hi">بیشترین مبلغ</option><option value="lo">کمترین مبلغ</option></select>
+ <button class="act" onclick="exportCSV()">📥 خروجی اکسل</button></div>
+ <input id="ordq" placeholder="جستجو: شماره سفارش یا آیدی مشتری" oninput="renderOrd(curF)"><div class="row" style="margin:10px 0"><button class="act" onclick="renderOrd('')">همه</button><button class="act" onclick="renderOrd('pending_approval')">در انتظار تأیید</button><button class="act" onclick="renderOrd('delivered')">تحویل‌شده</button></div><div id="ords"></div></section>
+
+<section id="plan" class="page"><div class="card"><h3>🏷 ساخت کد تخفیف</h3>
+ <input id="dcode" placeholder="کد (مثلاً OFF20)"><div class="row"><input id="dpct" type="number" placeholder="درصد تخفیف" style="flex:1"><input id="dmax" type="number" placeholder="حداکثر استفاده (۰=نامحدود)" style="flex:1"></div>
+ <button class="act" onclick="send({action:'admin_create_discount',code:document.getElementById('dcode').value,percent:+document.getElementById('dpct').value,max_uses:+document.getElementById('dmax').value})">ساخت کد تخفیف</button></div>
+ <div class="card"><h3>🎁 ساخت کد هدیه</h3>
+ <input id="gcode" placeholder="کد (مثلاً GIFT50)"><div class="row"><input id="gamt" type="number" placeholder="مبلغ تومان" style="flex:1"><input id="gmax" type="number" placeholder="حداکثر استفاده" style="flex:1"></div>
+ <button class="act green" onclick="send({action:'admin_create_gift',code:document.getElementById('gcode').value,amount:+document.getElementById('gamt').value,max_uses:+document.getElementById('gmax').value||1})">ساخت کد هدیه</button></div><div id="plans"></div>
+<div class="card"><h3>➕ افزودن پلن</h3>
+<input id="pt" placeholder="عنوان پلن">
+<div class="row"><input id="pg" type="number" placeholder="حجم گیگ"><input id="pd" type="number" placeholder="روز"></div>
+<input id="pp" type="number" placeholder="قیمت تومان">
+<button class="act green" onclick="send({action:'admin_add_plan',title:v('pt'),gb:+v('pg'),days:+v('pd'),price:+v('pp')})">افزودن پلن</button></div>
+</section>
+<section id="panels" class="page"><div id="panelList"></div>
+<div class="card"><h3>➕ افزودن پنل سنایی</h3>
+<input id="pn_name" placeholder="نام پنل (مثلاً پنل آلمان)">
+<input id="pn_url" placeholder="آدرس پنل (https://...:2053/base)" dir="ltr">
+<div class="row"><input id="pn_user" placeholder="یوزرنیم پنل" style="flex:1"><input id="pn_pass" type="password" placeholder="رمز پنل" style="flex:1"></div>
+<div class="row"><input id="pn_inb" type="number" placeholder="شماره اینباند" style="flex:1"><input id="pn_extra" placeholder="اینباندهای اضافی (13,15)" style="flex:1"></div>
+<input id="pn_host" placeholder="دامنه کانفیگ (اختیاری)" dir="ltr">
+<input id="pn_sub" placeholder="آدرس پایه لینک اشتراک (اختیاری)" dir="ltr">
+<button class="act green" onclick="send({action:'admin_add_panel',name:v('pn_name'),url:v('pn_url'),username:v('pn_user'),password:document.getElementById('pn_pass').value,inbound_id:+v('pn_inb'),extra_inbounds:v('pn_extra'),config_host:v('pn_host'),sub_base:v('pn_sub')})">🖥 افزودن پنل</button>
+<small>رمز فقط داخل ربات ذخیره می‌شه و توی این صفحه نمایش داده نمی‌شه. برای وصل کردن پلن به پنل، توی ویرایش پلن شماره پنل رو بزن.</small></div>
+</section>
+<small>⚠️ این صفحه یک نسخه ثابت (اسنپ‌شات) است و ممکن است از وضعیت فعلی ربات عقب باشد؛ سفارش‌ها حداکثر ۵۰ تای اخیرند و آمار بر همان اساس است. تغییرات داخل ربات اعمال و نتیجه آنجا اعلام می‌شود؛ برای دیدن وضعیت تازه، پنل را از ربات دوباره باز کن.</small>
+</main>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+const DATA={"users": [], "orders": [], "plans": [], "panels": [{"id": 1, "name": "Multi", "inbound_id": 2, "extra_inbounds": "15", "active": 1, "url": "", "config_host": "", "is_default": 0, "services": 0, "delivered": 0}]};
+let delivered=[];
+const tg=window.Telegram&&window.Telegram.WebApp; if(tg){tg.ready();tg.expand();}
+function v(id){return document.getElementById(id).value.trim();}
+function send(o){const err=validate(o);if(err){alert(err);return;}const j=JSON.stringify(o);if(new TextEncoder().encode(j).length>4096){alert('متن خیلی طولانیه.');return;}if(tg&&tg.sendData&&tg.initData){try{tg.sendData(j);}catch(e){alert('ارسال ناموفق بود.');}}else alert('داخل تلگرام بازش کن.');}
+function validate(o){const pos=x=>Number.isFinite(x)&&x>0,nonneg=x=>Number.isFinite(x)&&x>=0;
+ if(['admin_adjust_balance','admin_ban_user','admin_reseller_user','admin_reset_trial','admin_message_user','admin_manual_service'].includes(o.action)&&!pos(o.telegram_id))return 'اول آیدی عددی مشتری را وارد کن.';
+ if(o.action==='admin_adjust_balance'&&!o.amount)return 'مبلغ موجودی را وارد کن.';
+ if(o.action==='admin_message_user'&&!String(o.text||'').trim())return 'متن پیام را وارد کن.';
+ if(o.action==='admin_manual_service'&&(!pos(o.gb)||!pos(o.days)))return 'حجم و روز سرویس دستی را وارد کن.';
+ if(['admin_suspend_service','admin_delete_service','admin_approve_order','admin_reject_order'].includes(o.action)&&!pos(o.order_id))return 'شماره سفارش/سرویس معتبر نیست.';
+ if(['admin_add_gb','admin_reduce_gb'].includes(o.action)&&(!pos(o.order_id)||!pos(o.gb)))return 'شماره سرویس و مقدار حجم (بیشتر از صفر) را وارد کن.';
+ if(['admin_add_days','admin_reduce_days'].includes(o.action)&&(!pos(o.order_id)||!pos(o.days)))return 'شماره سرویس و تعداد روز (بیشتر از صفر) را وارد کن.';
+ if(o.action==='admin_create_discount'&&(!String(o.code||'').trim()||!(o.percent>0&&o.percent<=100)||!nonneg(o.max_uses)))return 'کد تخفیف و درصد (۱ تا ۱۰۰) را درست وارد کن.';
+ if(o.action==='admin_create_gift'&&(!String(o.code||'').trim()||!pos(o.amount)||!nonneg(o.max_uses)))return 'کد هدیه و مبلغ (بیشتر از صفر) را وارد کن.';
+ if(['admin_add_plan','admin_edit_plan'].includes(o.action)&&(!String(o.title||'').trim()||!pos(o.gb)||!pos(o.days)||!nonneg(o.price)))return 'عنوان، حجم، روز و قیمت پلن را درست وارد کن.';
+ if(o.action==='admin_edit_plan'&&!nonneg(o.panel_id))return 'شماره پنل معتبر نیست.';
+ if(o.action==='admin_add_panel'&&(!String(o.name||'').trim()||!/^https?:\/\//.test(String(o.url||'').trim())||!pos(o.inbound_id)))return 'نام پنل، آدرس با http/https و شماره اینباند را وارد کن.';
+ if(o.action==='admin_edit_panel'&&!nonneg(o.inbound_id))return 'شماره اینباند معتبر نیست.';
+ return '';}
+function tab(b,id){document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));document.getElementById(id).classList.add('on');}
+function initDash(){delivered=DATA.orders.filter(o=>o.status==='delivered'&&o.kind!=='wallet_charge'&&o.kind!=='renewal'&&!o.suspended&&(!o.expires_at||o.expires_at>Date.now()/1000));
+const sales=DATA.orders.filter(o=>o.status==='delivered'&&o.kind!=='wallet_charge').reduce((a,o)=>a+(o.amount||0),0);
+document.getElementById('stats').innerHTML=
+ [['👥','کل مشتری',DATA.users.length],['💎','سرویس فعال',delivered.length],
+  ['💰','فروش کل',sales.toLocaleString()+' تومان'],['🧾','کل سفارش',DATA.orders.length]]
+ .map(x=>`<div class="stat"><span class="ic">${x[0]}</span><b>${x[2]}</b><span>${x[1]}</span></div>`).join('');
+const dayKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5);
+ const key=dayKey(d);
+ const amt=DATA.orders.filter(o=>o.status==='delivered'&&o.kind!=='wallet_charge'&&o.created_at&&dayKey(new Date(o.created_at*1000))===key).reduce((a,o)=>a+(o.amount||0),0);
+ return {key,amt};});
+const max=Math.max(1,...days.map(d=>d.amt));
+document.getElementById('chart').innerHTML='<div style="display:flex;align-items:flex-end;gap:8px;height:150px;direction:ltr">'+days.map(d=>
+ `<div style="flex:1;text-align:center"><small>${d.amt?d.amt.toLocaleString():''}</small>
+ <div style="height:${Math.max(4,Math.round(d.amt/max*100))}px;background:linear-gradient(#38bdf8,#2563eb);border-radius:8px 8px 0 0;margin-top:4px"></div>
+ <small>${d.key.slice(5)}</small></div>`).join('')+'</div>';
+}
+function renderCust(){const q=v('search');
+ document.getElementById('custs').innerHTML=DATA.users
+ .filter(u=>!q||((u.first_name||'')+(u.username||'')+u.telegram_id).toLowerCase().includes(q.toLowerCase()))
+ .map(u=>{const svc=delivered.filter(o=>o.telegram_id===u.telegram_id).length;
+ return `<div class="card" onclick="showCust(${u.telegram_id})" style="cursor:pointer">
+ <div style="display:flex;align-items:center;gap:10px">
+ <div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#0ea5e9,#2563eb);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;color:#fff">${esc((u.first_name||'?').trim().charAt(0))}</div>
+ <div style="flex:1"><b>${esc(u.first_name||'')}</b> ${u.is_reseller?'<span class="badge">💼 نماینده</span>':''} ${u.banned?'<span class="badge">🚫 مسدود</span>':''}<br>
+ <small>${u.username?'@'+esc(u.username)+' • ':''}🆔 ${u.telegram_id}</small></div></div>
+ <div class="row" style="margin-top:12px;background:#0b1226;border:1px solid #22315f;border-radius:12px;padding:10px 4px">
+ <div style="flex:1;text-align:center">💰 موجودی<br><b>${(u.balance||0).toLocaleString()}</b> تومان</div>
+ <div style="flex:1;text-align:center">💎 سرویس فعال<br><b>${svc}</b></div>
+ <div style="flex:1;text-align:center">🏆 امتیاز<br><b>${u.points||0}</b></div></div></div>`;}).join('');}
+function showCust(uid){const u=DATA.users.find(x=>x.telegram_id===uid);if(!u)return;
+ document.getElementById('uid').value=uid;
+ const svc=DATA.orders.filter(o=>o.telegram_id===uid&&o.status==='delivered'&&o.kind!=='renewal'&&o.kind!=='wallet_charge');
+ document.getElementById('custDetail').innerHTML='<div class="card"><h3>👤 '+esc(u.first_name||'')+'</h3>'+
+ (svc.length?svc.map(o=>`<div class="card">💎 سرویس #${o.id} — ${esc(o.plan_id)}<br><small>${o.expires_at?Math.max(0,Math.floor((o.expires_at-Date.now()/1000)/86400))+' روز مانده':''} ${o.suspended?'⏸ تعلیق‌شده':(o.expires_at&&o.expires_at<=Date.now()/1000?'⌛ منقضی‌شده':'✅ فعال')}</small>
+ <div class="row"><button class="act" onclick="send({action:'admin_suspend_service',order_id:${o.id}})">⏸ تعلیق/فعال</button>
+ <button class="act red" onclick="if(confirm('حذف شود؟'))send({action:'admin_delete_service',order_id:${o.id}})">🗑 حذف</button></div>
+ <div class="row"><input id="gb${o.id}" type="number" placeholder="حجم گیگ" style="flex:1">
+ <button class="act green" onclick="send({action:'admin_add_gb',order_id:${o.id},gb:+document.getElementById('gb${o.id}').value})">➕ حجم</button>
+ <button class="act red" onclick="send({action:'admin_reduce_gb',order_id:${o.id},gb:Math.abs(+document.getElementById('gb${o.id}').value)})">➖ حجم</button></div>
+ <div class="row"><input id="dy${o.id}" type="number" placeholder="تعداد روز" style="flex:1">
+ <button class="act green" onclick="send({action:'admin_add_days',order_id:${o.id},days:+document.getElementById('dy${o.id}').value})">➕ روز</button>
+ <button class="act red" onclick="send({action:'admin_reduce_days',order_id:${o.id},days:Math.abs(+document.getElementById('dy${o.id}').value)})">➖ روز</button></div></div>`).join('')
+ :'<small>سرویس فعالی ندارد.</small>')+'</div>';
+ document.getElementById('custDetail').scrollIntoView({behavior:'smooth'});}
+let curF='';function renderOrd(f){curF=f;const pend=DATA.orders.filter(o=>o.status==='pending_approval').length;const del=DATA.orders.filter(o=>o.status==='delivered');document.getElementById('ordstats').innerHTML='<div class="card" style="flex:1;text-align:center">🧾 کل سفارش<br><b>'+DATA.orders.length+'</b></div><div class="card" style="flex:1;text-align:center">⏳ در انتظار<br><b>'+pend+'</b></div><div class="card" style="flex:1;text-align:center">💰 فروش<br><b>'+del.filter(o=>o.kind!=='wallet_charge').reduce((a,o)=>a+(o.amount||0),0).toLocaleString()+'</b></div>';const q=(document.getElementById('ordq')||{}).value||'';const kind=(document.getElementById('ordkind')||{}).value||'';const sort=(document.getElementById('ordsort')||{}).value||'new';
+const ST={delivered:'✅ تحویل‌شده',pending_approval:'⏳ در انتظار تأیید',cancelled:'🚫 لغوشده',rejected:'❌ ردشده',deleted:'🗑 حذف‌شده',checkout:'🛒 در حال پرداخت',awaiting_receipt:'🧾 منتظر رسید',approved:'✅ تأییدشده'};
+const KIND={purchase:'🛍 خرید',renewal:'🔁 تمدید',wallet_charge:'👝 شارژ کیف‌پول',manual:'🛠 دستی',trial:'🎁 تست'};
+const list=DATA.orders.filter(o=>(!f||o.status===f)&&(!kind||o.kind===kind)&&(!q||String(o.id).includes(q)||String(o.telegram_id).includes(q)||String(o.amount).includes(q))).sort((a,b)=>sort==='hi'?(b.amount||0)-(a.amount||0):sort==='lo'?(a.amount||0)-(b.amount||0):sort==='old'?a.id-b.id:b.id-a.id);
+document.getElementById('ords').innerHTML=list.length?list.map(o=>{const u=DATA.users.find(x=>x.telegram_id===o.telegram_id)||{};const plan=(DATA.plans.find(pl=>pl.id===o.plan_id)||{}).title||o.plan_id;return `<div class="ocard">
+<div class="top"><span class="num">🧾 سفارش #${o.id}</span><span class="st st-${String(o.status||'').replace(/[^a-z_]/g,'')}">${ST[o.status]||esc(o.status)}</span></div>
+<div class="who">👤 <b>${esc(u.first_name||'—')}</b>${u.username?' <small>@'+esc(u.username)+'</small>':''}</div>
+<div class="meta"><span>🆔 ${o.telegram_id}</span><span>📦 ${esc(plan)}</span>${o.service_name?`<span>💎 ${esc(o.service_name)}</span>`:''}<span>${KIND[o.kind]||esc(o.kind||'')}</span></div>
+<div class="top" style="margin-top:10px"><span class="amt">💰 ${(o.amount||0).toLocaleString()} تومان</span></div>
+${o.status==='pending_approval'?`<div class="acts"><button class="act green" onclick="send({action:'admin_approve_order',order_id:${o.id}})">✅ تأیید سفارش</button><button class="act red" onclick="if(confirm('سفارش رد شود؟'))send({action:'admin_reject_order',order_id:${o.id}})">❌ رد</button></div>`:''}
+</div>`;}).join(''):'<div class="ocard oempty">سفارشی پیدا نشد 🔍</div>';}
+function exportCSV(){const q=x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"';
+ const rows=[['id','customer','plan','amount','status'],...DATA.orders.map(o=>[o.id,o.telegram_id,o.plan_id,o.amount,o.status])];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv;charset=utf-8'}));a.download='orders.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+function editPlan(i){send({action:'admin_edit_plan',plan_id:DATA.plans[i].id,title:v('pt'+i),gb:+v('pg'+i),days:+v('pd'+i),price:+v('pp'+i),panel_id:+v('ppn'+i)});}
+function deletePlan(i){if(confirm('پلن حذف شود؟'))send({action:'admin_delete_plan',plan_id:DATA.plans[i].id});}
+function renderPlans(){document.getElementById('plans').innerHTML=DATA.plans.map((p,i)=>
+ `<div class="card"><b>${esc(p.title)}</b><br><small>${p.gb} گیگ — ${p.days} روز — ${(p.price||0).toLocaleString()} تومان (${esc(p.id)})</small>
+ <div class="row"><input id="pt${i}" value="${esc(p.title)}" style="flex:1"><input id="pg${i}" type="number" value="${p.gb}" style="width:70px"></div>
+ <div class="row"><input id="pd${i}" type="number" value="${p.days}" style="flex:1"><input id="pp${i}" type="number" value="${p.price}" style="flex:1"><input id="ppn${i}" type="number" value="${p.panel_id||0}" placeholder="شماره پنل" style="width:80px"></div>
+ <button class="act" onclick="editPlan(${i})">✏️ ویرایش پلن</button>
+ <button class="act red" onclick="deletePlan(${i})">🗑 حذف پلن</button></div>`).join('');
+}
+function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function renderPanels(){document.getElementById('panelList').innerHTML=(DATA.panels&&DATA.panels.length?DATA.panels.map(pn=>
+ `<div class="pcard"><div class="top"><span class="name">🖥 #${pn.id} ${esc(pn.name)}${pn.is_default?' ⭐':''}</span><span class="pst ${pn.active?'pst-on':'pst-off'}">${pn.active?'✅ فعال':'⏸ غیرفعال'}</span></div>
+ <div class="meta">🌐 ${esc(pn.url)||'-'}<br>🔌 اینباند ${pn.inbound_id}${pn.extra_inbounds?' + '+esc(pn.extra_inbounds):''}${pn.is_default?'<br>⭐ پنل پیش‌فرض':''}</div>
+ <div class="pstats"><div>💎 سرویس فعال<b>${pn.services||0}</b></div><div>✅ تحویل‌شده<b>${pn.delivered||0}</b></div></div>
+ <div class="row"><input id="en${pn.id}" value="${esc(pn.name)}" placeholder="نام پنل" style="flex:1">
+ <input id="ei${pn.id}" type="number" value="${pn.inbound_id||''}" placeholder="اینباند" style="width:90px"></div>
+ <input id="ex${pn.id}" value="${esc(pn.extra_inbounds)}" placeholder="اینباندهای اضافی (13,15) — برای پاک کردن: حذف">
+ <input id="eh${pn.id}" value="${esc(pn.config_host)}" placeholder="دامنه کانفیگ — برای پاک کردن: حذف" dir="ltr">
+ <input id="es${pn.id}" placeholder="لینک ساب جدید (خالی = بدون تغییر، حذف = پاک کردن)" dir="ltr">
+ <input id="ep${pn.id}" type="password" placeholder="رمز جدید (خالی = بدون تغییر)">
+ <button class="act" onclick="send({action:'admin_edit_panel',panel_id:${pn.id},name:v('en${pn.id}'),inbound_id:+v('ei${pn.id}'),extra_inbounds:v('ex${pn.id}'),config_host:v('eh${pn.id}'),sub_base:v('es${pn.id}'),password:document.getElementById('ep${pn.id}').value})">✏️ ویرایش پنل</button>
+ <div class="row"><button class="act" onclick="send({action:'admin_test_panel',panel_id:${pn.id}})">🧪 تست اتصال</button>
+ ${pn.is_default?'<button class="act" disabled>⭐ پیش‌فرضه</button>':`<button class="act" onclick="send({action:'admin_set_default_panel',panel_id:${pn.id}})">⭐ پیش‌فرض کن</button>`}</div>
+ <div class="row"><button class="act" onclick="send({action:'admin_toggle_panel',panel_id:${pn.id}})">${pn.active?'⏸ غیرفعال کن':'▶️ فعال کن'}</button>
+ <button class="act red" onclick="if(confirm('پنل حذف شود؟ سرویس‌های روی این پنل دیگه از ربات مدیریت نمی‌شن.'))send({action:'admin_delete_panel',panel_id:${pn.id}})">🗑 حذف پنل</button></div></div>`).join('')
+ :'<div class="card">پنلی ثبت نشده.</div>');
+}
+function init(){initDash();renderCust();renderOrd('');renderPlans();renderPanels();}
+init();
+</script></body></html>

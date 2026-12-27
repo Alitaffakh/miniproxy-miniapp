@@ -160,6 +160,7 @@ function createUser(){
        g=+document.getElementById('cgb').value,
        d=+document.getElementById('cdays').value;
  if(!name||!(g>0)||!(d>=0)){alert('نام، حجم و روز را درست وارد کن.');return;}
+ if(!confirm('کاربر ساخته شود؟\nاسم: '+name+'\nحجم: '+g+' گیگ\nزمان: '+(d===0?'نامحدود':d+' روز')))return;
  send({action:'rs_web_create',name,gb:g,days:d,
        panel_id:+document.getElementById('cpanel').value});
 }
